@@ -202,4 +202,11 @@ export class MenuService {
       select,
     });
   }
+
+  async updatemenuPrice(id: string, price: number) {
+    const menuItem = await this.findOne(id);
+    if (!menuItem) throw new BadRequestException('wrong item id');
+
+    return this.menuRepository.update(id, { price });
+  }
 }
