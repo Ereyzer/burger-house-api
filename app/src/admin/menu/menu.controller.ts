@@ -112,4 +112,10 @@ export class MenuController {
   remove(@Param('id') id: string) {
     return this.menuService.remove(id);
   }
+
+  @RequirePermission(PermissionsEnum.MENU_UPDATE)
+  @Patch('price/:id')
+  updatePrice(@Param('id') id: string, @Body('price') price: number) {
+    return this.menuService.updatemenuPrice(id, price);
+  }
 }
